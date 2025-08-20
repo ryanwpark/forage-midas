@@ -1,8 +1,10 @@
 package com.jpmc.midascore.entity;
 
 import jakarta.persistence.*;
+import java.util.List;
 
 @Entity
+@Table(name = "user_record")
 public class UserRecord {
 
     @Id
@@ -14,6 +16,12 @@ public class UserRecord {
 
     @Column(nullable = false)
     private float balance;
+
+    @OneToMany(mappedBy = "sender")
+    private List<TransactionRecord> sentTransaction;
+
+    @OneToMany(mappedBy = "recipient")
+    private List<TransactionRecord> receivedTransactions;
 
     protected UserRecord() {
     }
@@ -43,4 +51,8 @@ public class UserRecord {
     public void setBalance(float balance) {
         this.balance = balance;
     }
+
+    public List<TransactionRecord> getSentTransaction() {return sentTransaction;}
+
+    public List<TransactionRecord> getReceivedTransactions() {return receivedTransactions;}
 }
